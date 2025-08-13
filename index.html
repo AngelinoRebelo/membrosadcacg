@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro de Membros</title>
+    
+    <!-- Tailwind CSS para um design moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Ícones (Heroicons) -->
+    <script src="https://unpkg.com/heroicons@2.1.3/24/outline/index.js"></script>
+
+    <style>
+        /* Estilo para a fonte Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Fundo cinza claro */
+        }
+        /* Estilo para animação de fade-in */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilo para o loader */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Estilos para as abas */
+        .tab-button.active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        /* Estilo para a rotação do ícone do accordion */
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Container Principal -->
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <!-- Cabeçalho -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-700">Sistema de Cadastro de Membros</h1>
+            <p class="text-gray-500 mt-2">Adicione e gerencie os membros da sua comunidade.</p>
+        </header>
+
+        <!-- Navegação das Abas -->
+        <div class="mb-8 border-b border-gray-200">
+            <nav class="flex space-x-4" aria-label="Tabs">
+                <button id="tab-btn-cadastro" class="tab-button active px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent">
+                    Cadastrar
+                </button>
+                <button id="tab-btn-membros" class="tab-button px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent">
+                    Membros
+                </button>
+            </nav>
+        </div>
+
+        <!-- Conteúdo das Abas -->
+        <div>
+            <!-- Aba de Cadastro -->
+            <div id="tab-content-cadastro" class="fade-in">
+                <div class="bg-white p-6 rounded-xl shadow-md max-w-2xl mx-auto">
+                    <h2 class="text-2xl font-semibold mb-6 border-b pb-4">Adicionar Novo Membro</h2>
+                    <form id="member-form" class="space-y-4">
+                        <!-- Dados Pessoais -->
+                        <div class="font-medium text-gray-600">Dados Pessoais</div>
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="data_nascimento" class="block text-sm font-medium text-gray-700">Data de Nascimento</label>
+                            <input type="date" id="data_nascimento" name="data_nascimento" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">E-mail</label>
+                            <input type="email" id="email" name="email" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="telefone" class="block text-sm font-medium text-gray-700">Telefone (WhatsApp)</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(99) 99999-9999" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+
+                        <!-- Dados Eclesiásticos -->
+                        <div class="font-medium text-gray-600 pt-4">Dados Eclesiásticos</div>
+                        <div>
+                            <label for="tipo_admissao" class="block text-sm font-medium text-gray-700">Tipo de Admissão</label>
+                            <select id="tipo_admissao" name="tipo_admissao" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                <option>Batismo</option>
+                                <option>Transferência</option>
+                                <option>Aclamação</option>
+                                <option>Reconciliação</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="data_entrada" class="block text-sm font-medium text-gray-700">Data de Entrada na Igreja</label>
+                            <input type="date" id="data_entrada" name="data_entrada" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="data_batismo" class="block text-sm font-medium text-gray-700">Data de Batismo</label>
+                            <input type="date" id="data_batismo" name="data_batismo" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="data_saida" class="block text-sm font-medium text-gray-700">Data de Saída (se aplicável)</label>
+                            <input type="date" id="data_saida" name="data_saida" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="data_retorno" class="block text-sm font-medium text-gray-700">Data de Retorno (se aplicável)</label>
+                            <input type="date" id="data_retorno" name="data_retorno" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        
+                        <!-- Observações -->
+                        <div>
+                            <label for="observacoes" class="block text-sm font-medium text-gray-700">Observações</label>
+                            <textarea id="observacoes" name="observacoes" rows="3" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+
+                        <!-- Botão de Envio -->
+                        <div class="pt-4">
+                            <button type="submit" id="submit-button" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                Cadastrar Membro
+                            </button>
+                        </div>
+                    </form>
+                    <!-- Mensagem de Status -->
+                    <div id="status-message" class="mt-4 text-center"></div>
+                </div>
+            </div>
+
+            <!-- Aba de Listagem de Membros -->
+            <div id="tab-content-membros" class="hidden fade-in">
+                 <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-2xl font-semibold mb-6 border-b pb-4">Membros Cadastrados</h2>
+                    
+                    <!-- Loader -->
+                    <div id="loader" class="flex justify-center items-center h-64">
+                        <div class="loader"></div>
+                    </div>
+
+                    <!-- Lista de Membros (Accordion) -->
+                    <div id="members-list" class="space-y-2 hidden">
+                        <!-- As linhas dos membros serão inseridas aqui via JavaScript -->
+                    </div>
+                    <div id="empty-state" class="text-center py-16 hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">Nenhum membro cadastrado</h3>
+                        <p class="mt-1 text-sm text-gray-500">Comece adicionando um novo membro na aba 'Cadastrar'.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulo JavaScript com a lógica do Firebase -->
+    <script type="module">
+        // Importações do Firebase SDK
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // Configuração do Firebase
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+            ? JSON.parse(__firebase_config) 
+            : { apiKey: "YOUR_API_KEY", authDomain: "YOUR_AUTH_DOMAIN", projectId: "YOUR_PROJECT_ID" };
+
+        // Inicialização do Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        
+        // ID da aplicação para organizar os dados no Firestore
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'church-app-default';
+
+        // Elementos do DOM
+        const memberForm = document.getElementById('member-form');
+        const statusMessage = document.getElementById('status-message');
+        const membersList = document.getElementById('members-list');
+        const loader = document.getElementById('loader');
+        const emptyState = document.getElementById('empty-state');
+        const submitButton = document.getElementById('submit-button');
+
+        // Elementos das Abas
+        const tabBtnCadastro = document.getElementById('tab-btn-cadastro');
+        const tabBtnMembros = document.getElementById('tab-btn-membros');
+        const tabContentCadastro = document.getElementById('tab-content-cadastro');
+        const tabContentMembros = document.getElementById('tab-content-membros');
+        
+        let initialLoadDone = false;
+
+        // --- LÓGICA DAS ABAS ---
+        function switchTab(activeTab) {
+            if (activeTab === 'cadastro') {
+                tabContentCadastro.classList.remove('hidden');
+                tabContentMembros.classList.add('hidden');
+                tabBtnCadastro.classList.add('active');
+                tabBtnMembros.classList.remove('active');
+            } else if (activeTab === 'membros') {
+                tabContentCadastro.classList.add('hidden');
+                tabContentMembros.classList.remove('hidden');
+                tabBtnCadastro.classList.remove('active');
+                tabBtnMembros.classList.add('active');
+            }
+        }
+
+        tabBtnCadastro.addEventListener('click', () => switchTab('cadastro'));
+        tabBtnMembros.addEventListener('click', () => switchTab('membros'));
+        // --- FIM DA LÓGICA DAS ABAS ---
+
+
+        // Função para carregar e exibir membros em tempo real
+        function loadMembers() {
+            const membersCollection = collection(db, `artifacts/${appId}/public/data/membros`);
+            const q = query(membersCollection);
+
+            onSnapshot(q, (querySnapshot) => {
+                loader.classList.add('hidden');
+                membersList.innerHTML = ''; 
+                
+                if (querySnapshot.empty) {
+                    emptyState.classList.remove('hidden');
+                    membersList.classList.add('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    membersList.classList.remove('hidden');
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const member = doc.data();
+                    const memberId = doc.id;
+                    createMemberRow(member, memberId);
+                });
+            }, (error) => {
+                console.error("Erro ao carregar membros: ", error);
+                loader.classList.add('hidden');
+                statusMessage.innerHTML = `<p class="text-red-500">Erro ao carregar a lista de membros.</p>`;
+            });
+        }
+        
+        // Função para criar a linha expansível de um membro
+        function createMemberRow(member, id) {
+            const row = document.createElement('div');
+            row.className = 'bg-gray-50 rounded-lg shadow-sm border border-gray-200 overflow-hidden';
+            
+            const formatDate = (dateString) => {
+                if (!dateString) return null;
+                return new Date(dateString + 'T00:00:00').toLocaleDateString('pt-BR');
+            };
+
+            const formattedBirthDate = formatDate(member.data_nascimento) || 'Não informado';
+            const formattedBaptismDate = formatDate(member.data_batismo) || 'Não informado';
+            const formattedEntryDate = formatDate(member.data_entrada) || 'Não informado';
+            const formattedExitDate = formatDate(member.data_saida);
+            const formattedReturnDate = formatDate(member.data_retorno);
+
+            row.innerHTML = `
+                <div class="member-header flex justify-between items-center p-4 cursor-pointer hover:bg-gray-100">
+                    <span class="font-semibold text-gray-800">${member.nome}</span>
+                    <div class="flex items-center space-x-4">
+                        <button data-id="${id}" class="delete-btn p-2 text-gray-400 hover:text-red-600 focus:outline-none z-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                        <svg class="chevron-icon w-5 h-5 text-gray-500 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="member-details hidden p-4 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Email:</span> ${member.email || 'Não informado'}</p>
+                    <p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Telefone:</span> ${member.telefone || 'Não informado'}</p>
+                    <p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Nascimento:</span> ${formattedBirthDate}</p>
+                    <p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Admissão:</span> ${member.tipo_admissao || 'Não informado'}</p>
+                    <p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Entrada na Igreja:</span> ${formattedEntryDate}</p>
+                    <p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Batismo:</span> ${formattedBaptismDate}</p>
+                    ${formattedExitDate ? `<p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Data de Saída:</span> ${formattedExitDate}</p>` : ''}
+                    ${formattedReturnDate ? `<p class="text-sm text-gray-600"><span class="font-semibold block text-gray-800">Data de Retorno:</span> ${formattedReturnDate}</p>` : ''}
+                    ${member.observacoes ? `<p class="md:col-span-2 text-sm text-gray-600"><span class="font-semibold block text-gray-800">Observações:</span> <span class="bg-yellow-100 p-1 rounded">${member.observacoes}</span></p>` : ''}
+                </div>
+            `;
+            membersList.appendChild(row);
+
+            // Adiciona o evento de clique para expandir/recolher
+            const header = row.querySelector('.member-header');
+            const details = row.querySelector('.member-details');
+            const icon = row.querySelector('.chevron-icon');
+
+            header.addEventListener('click', (e) => {
+                // Impede que o clique no botão de deletar acione o accordion
+                if (e.target.closest('.delete-btn')) {
+                    return;
+                }
+                details.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        }
+
+        // Lidar com o envio do formulário
+        memberForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            submitButton.disabled = true;
+            submitButton.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Salvando...`;
+
+            const formData = new FormData(memberForm);
+            const memberData = {
+                nome: formData.get('nome'),
+                data_nascimento: formData.get('data_nascimento'),
+                email: formData.get('email'),
+                telefone: formData.get('telefone'),
+                tipo_admissao: formData.get('tipo_admissao'),
+                data_entrada: formData.get('data_entrada'),
+                data_batismo: formData.get('data_batismo'),
+                data_saida: formData.get('data_saida'),
+                data_retorno: formData.get('data_retorno'),
+                observacoes: formData.get('observacoes'),
+                cadastrado_em: new Date()
+            };
+
+            try {
+                const membersCollection = collection(db, `artifacts/${appId}/public/data/membros`);
+                await addDoc(membersCollection, memberData);
+                
+                statusMessage.innerHTML = `<p class="text-green-600 font-semibold">Membro cadastrado com sucesso!</p>`;
+                memberForm.reset();
+                switchTab('membros'); // Muda para a aba de membros após o cadastro
+
+            } catch (error) {
+                console.error("Erro ao adicionar membro: ", error);
+                statusMessage.innerHTML = `<p class="text-red-600 font-semibold">Erro ao cadastrar. Tente novamente.</p>`;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Cadastrar Membro';
+                setTimeout(() => { statusMessage.innerHTML = ''; }, 4000);
+            }
+        });
+        
+        // Lidar com a exclusão de membros
+        membersList.addEventListener('click', async (e) => {
+            const deleteButton = e.target.closest('.delete-btn');
+            if (deleteButton) {
+                const memberId = deleteButton.dataset.id;
+                if (window.confirm('Tem certeza que deseja excluir este membro?')) {
+                    try {
+                        const memberDocRef = doc(db, `artifacts/${appId}/public/data/membros`, memberId);
+                        await deleteDoc(memberDocRef);
+                    } catch (error) {
+                        console.error("Erro ao excluir membro: ", error);
+                        alert('Não foi possível excluir o membro.');
+                    }
+                }
+            }
+        });
+
+        // Inicia a autenticação e carrega os dados
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log("Usuário autenticado:", user.uid);
+                if (!initialLoadDone) {
+                    loadMembers();
+                    initialLoadDone = true;
+                }
+            } else {
+                const performSignIn = async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined') {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (error) {
+                        console.error("Erro na autenticação:", error);
+                        loader.classList.add('hidden');
+                        statusMessage.innerHTML = `<p class="text-red-500">Erro de autenticação.</p>`;
+                    }
+                };
+                performSignIn();
+            }
+        });
+
+    </script>
+</body>
+</html>
